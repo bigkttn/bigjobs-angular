@@ -1,0 +1,131 @@
+<div class="register-container">
+    <div class="register-card">
+
+        <div class="brand-side">
+            <div class="logo">
+                <span class="icon">☰</span> BIGJOBs
+            </div>
+            <div class="slogan">
+                <h1>
+                    {{ userType === 'seeker' ? 'Apply to join us.' : 'Partner with us.' }}
+                    <br>
+                    <span>{{ userType === 'seeker' ? 'We are family.' : 'Grow your business.' }}</span>
+                </h1>
+            </div>
+            <div class="decoration-circle"></div>
+        </div>
+
+        <div class="form-side">
+
+            <div class="user-type-selector">
+                <button class="type-btn" [class.active]="userType === 'seeker'" (click)="userType = 'seeker'">
+                    Job Seeker
+                </button>
+                <button class="type-btn" [class.active]="userType === 'company'" (click)="userType = 'company'">
+                    Company
+                </button>
+            </div>
+
+            <div class="form-content">
+                <h2>Create Account for {{ userType === 'seeker' ? 'Job Seeker' : 'Company' }}</h2>
+
+                <form (ngSubmit)="onRegister()">
+                    <div class="input-group" *ngIf="userType === 'seeker'">
+                        <label>Full Name</label>
+                        <input type="text" [(ngModel)]="registerData.fullname" name="fullname"
+                            placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" [(ngModel)]="registerData.email" name="email"
+                            placeholder="email@example.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Verification Code (OTP)</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" name="otpCode" [(ngModel)]="otpCode" placeholder="Enter 6-digit Code"
+                                maxlength="6"
+                                style="flex: 1; text-align: center; letter-spacing: 2px; font-weight: bold;" required>
+
+                            <button type="button" (click)="requestOtp()"
+                                [disabled]="!registerData.email || isLoadingOtp"
+                                style="padding: 0 15px; border-radius: 5px; border: none; background-color: #333; color: #fff; cursor: pointer; font-size: 14px; min-width: 100px;">
+                                <span *ngIf="isLoadingOtp">Sending...</span>
+                                <span *ngIf="!isLoadingOtp">{{ isOtpSent ? 'Resend' : 'Get OTP' }}</span>
+                            </button>
+                        </div>
+                        <small *ngIf="isOtpSent" style="color: #28a745; margin-top: 5px; font-size: 12px;">
+                            ✅ OTP sent to your email (Check Junk/Spam).
+                        </small>
+                    </div>
+                    <div class="input-group-row">
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" [(ngModel)]="registerData.password" name="password"
+                                placeholder="Password" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Confirm Password</label>
+                            <input type="password" [(ngModel)]="registerData.confirmPassword" name="confirmPassword"
+                                placeholder="Confirm" required>
+                        </div>
+                    </div>
+
+                    <div *ngIf="userType === 'company'" class="company-fields">
+                        <div class="input-group">
+                            <label>Company Name</label>
+                            <input type="text" [(ngModel)]="registerData.companyName" name="companyName"
+                                placeholder="Company Name">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Business Type</label>
+                            <input type="text" [(ngModel)]="registerData.businessType" name="businessType"
+                                placeholder="e.g. Technology, Retail">
+                        </div>
+
+                        <div class="input-group-row">
+                            <div class="input-group">
+                                <label>Contact Name</label>
+                                <input type="text" [(ngModel)]="registerData.contactName" name="contactName"
+                                    placeholder="Contact Person">
+                            </div>
+                            <div class="input-group">
+                                <label>Phone</label>
+                                <input type="tel" [(ngModel)]="registerData.phone" name="phone"
+                                    placeholder="08x-xxx-xxxx">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin: 20px 0;">
+                        <re-captcha (resolved)="onCaptchaResolved($event)"
+                            siteKey="6Lfc8D4sAAAAAJVOJJcccEI0aejPbics_iNTULWD">
+                        </re-captcha>
+                    </div>
+
+                    <button type="submit" class="btn-register">Create Account</button>
+                </form>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <!-- <button class="btn-google" type="button">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
+                    Sign up with Google
+                </button> -->
+
+                <div id="google-btn-register-container"
+                    style="display: flex; justify-content: center; margin-top: 15px;"></div>
+                <div class="footer-link">
+
+                    <p>Already have an account? <a href="/login">Log in</a></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

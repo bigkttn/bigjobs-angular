@@ -1,0 +1,162 @@
+$blue:   #2563eb;
+$green:  #22c55e;
+$red:    #ef4444;
+$border: #e2e8f0;
+$text:   #1e293b;
+$muted:  #64748b;
+$bg:     #f8fafc;
+
+.cq-page {
+  max-width: 1100px; margin: 32px auto; padding: 0 20px 60px;
+  font-family: 'Nunito', 'Sarabun', sans-serif;
+}
+
+/* ── Progress bar ── */
+.cq-progress { display: flex; align-items: center; justify-content: center; margin-bottom: 36px; }
+.cq-step {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  i { width: 38px; height: 38px; border-radius: 50%; background: $border; color: $muted; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+  span { font-size: 0.75rem; color: $muted; font-weight: 600; }
+  &.active i { background: $blue; color: #fff; box-shadow: 0 0 0 4px rgba(37,99,235,0.15); }
+  &.done i { background: $green; color: #fff; }
+  &.active span, &.done span { color: $text; }
+}
+.cq-progress-line { width: 80px; height: 3px; background: $border; margin: 0 8px; margin-bottom: 22px; }
+.cq-progress-line.done { background: $green; }
+
+/* ── Layout ── */
+.cq-layout { display: grid; grid-template-columns: 1fr 400px; gap: 24px; align-items: start; }
+
+/* ── Form panel ── */
+.cq-form-panel {
+  background: #fff; border-radius: 16px; border: 1px solid $border;
+  padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+.cq-form-header h2 { font-size: 1.15rem; font-weight: 800; color: $text; margin: 0 0 4px; }
+.cq-form-sub { font-size: 0.78rem; color: $muted; margin: 0; }
+.cq-field { margin-bottom: 20px; }
+.cq-label { display: block; font-size: 0.82rem; font-weight: 700; color: $text; margin-bottom: 8px; .req { color: $red; } }
+.cq-label-hint { font-size: 0.72rem; color: $muted; font-weight: 400; margin-left: 8px; }
+
+.cq-textarea {
+  width: 100%; border: 1.5px solid $border; border-radius: 10px; padding: 12px 14px;
+  font-size: 0.9rem; font-family: inherit; color: $text; resize: vertical; box-sizing: border-box;
+  &:focus { outline: none; border-color: $blue; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+}
+
+.cq-choices { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.cq-choice-row { display: flex; align-items: center; gap: 8px; }
+.cq-choice-num { width: 22px; height: 22px; background: $bg; border-radius: 50%; font-size: 0.72rem; font-weight: 700; color: $muted; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cq-choice-input {
+  flex: 1; border: 1.5px solid $border; border-radius: 8px; padding: 9px 12px; font-size: 0.88rem; font-family: inherit; color: $text;
+  &:focus { outline: none; border-color: $blue; }
+  &.correct { border-color: $green; background: #f0fdf4; font-weight: bold; }
+}
+
+/* 🟢 ปุ่มเลือกคำตอบ (Pure CSS เครื่องหมายถูก) */
+.cq-radio-btn {
+  width: 28px; height: 28px; border-radius: 50%; border: 2px solid $border; background: #fff;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s ease;
+  position: relative; // สำคัญสำหรับการจัดตำแหน่ง pseudo-element
+
+  // วาด "v" shape (เครื่องหมายถูก)
+  &::after {
+    content: ''; position: absolute;
+    opacity: 0; // เริ่มต้นซ่อนไว้
+    transform: rotate(45deg) scale(0); // เริ่มต้นย่อขนาด
+    transition: 0.2s ease; // เพิ่ม animation ตอนแสดงผล
+
+    width: 7px; height: 14px; // ขนาดเครื่องหมายถูก
+    border: solid $green;
+    border-width: 0 3px 3px 0; // วาดขอบแค่ 2 ด้าน
+    top: 4px; left: 9px; // จัดตำแหน่งให้ตรงกลางวงกลม
+  }
+  
+  &.selected {
+    border-color: $green; background: #f0fdf4;
+  }
+  
+  &.selected::after {
+    opacity: 1; // แสดงเครื่องหมายถูก
+    transform: rotate(45deg) scale(1); // ขยายขนาดปกติ
+  }
+  
+  &:hover:not(.selected) { border-color: #94a3b8; }
+}
+
+/* 🔴 ปุ่มลบตัวเลือก (Pure CSS กากบาท) */
+.cq-remove-btn {
+  width: 28px; height: 28px; border-radius: 50%; border: none; background: #fef2f2; color: $red;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; transition: 0.2s;
+  
+  // วาดเส้นทแยงมุม 2 เส้นไขว้กัน (X shape)
+  &::before, &::after {
+    content: ''; position: absolute;
+    width: 12px; height: 2px;
+    background-color: currentColor; // ใช้สีเดียวกับปุ่ม
+    border-radius: 2px;
+  }
+  
+  &::before { transform: rotate(45deg); }
+  &::after { transform: rotate(-45deg); }
+  
+  &:hover { background: #fee2e2; }
+}
+
+.cq-add-choice-btn {
+  background: none; border: 1.5px dashed $border; color: $muted; padding: 7px 14px; border-radius: 8px;
+  font-size: 0.82rem; cursor: pointer; transition: 0.2s; font-family: inherit;
+  &:hover { border-color: $blue; color: $blue; background: $bg; }
+}
+
+.cq-error { background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; color: $red; font-size: 0.82rem; padding: 10px 14px; margin-bottom: 16px; }
+
+.cq-form-actions { display: flex; gap: 10px; }
+.cq-btn-save {
+  flex: 1; background: $blue; color: #fff; border: none; border-radius: 10px; padding: 13px; font-size: 0.95rem; font-weight: 700;
+  cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 7px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); transition: 0.2s;
+  &:hover:not(:disabled) { background: #1d4ed8; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3); }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+.cq-btn-cancel { background: $bg; border: 1.5px solid $border; border-radius: 10px; padding: 13px 20px; font-size: 0.88rem; cursor: pointer; &:hover { background: #f1f5f9; } }
+
+/* ── List panel ── */
+.cq-list-panel {
+  background: #fff; border-radius: 16px; border: 1px solid $border; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  position: sticky; top: 20px; max-height: 85vh; overflow-y: auto;
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+}
+.cq-list-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid $border; h3 { margin: 0; font-size: 0.95rem; font-weight: 800; } }
+.cq-count { background: $blue; color: #fff; font-size: 0.75rem; padding: 3px 10px; border-radius: 20px; }
+.cq-empty { text-align: center; padding: 32px 16px; color: $muted; .cq-empty-icon { font-size: 2.5rem; margin-bottom: 10px; } p { font-size: 0.85rem; } }
+
+.cq-q-card {
+  background: $bg; border-radius: 10px; border: 1px solid $border; padding: 14px; margin-bottom: 10px; transition: 0.2s;
+  &:hover { border-color: #94a3b8; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+}
+.cq-q-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.cq-q-num { font-size: 0.72rem; font-weight: 700; color: $blue; background: #eff6ff; padding: 2px 8px; border-radius: 10px; }
+.cq-q-actions { display: flex; gap: 6px; button { background: none; border: none; cursor: pointer; opacity: 0.7; &:hover { opacity: 1; transform: scale(1.1); } } }
+.cq-q-text { font-size: 0.85rem; font-weight: 600; margin: 0 0 10px; }
+.cq-q-choices { display: flex; flex-direction: column; gap: 5px; }
+
+/* CSS สำหรับจุดหน้าคำตอบที่บันทึกแล้ว (ในส่วน List ด้านขวา) */
+.cq-q-choice {
+  display: flex; align-items: center; gap: 7px; font-size: 0.8rem; color: $muted; padding: 5px 8px;
+  border-radius: 6px; background: #fff; border: 1px solid $border;
+  &.correct { background: #f0fdf4; border-color: #86efac; color: #166534; font-weight: 700; }
+}
+.cq-mini-dot { width: 10px; height: 10px; background: $green; border-radius: 50%; display: inline-block; }
+.cq-mini-circle { width: 8px; height: 8px; border: 1px solid $muted; border-radius: 50%; display: inline-block; }
+
+.cq-bottom-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid $border; }
+.cq-btn-finish { background: $green; color: #fff; border: none; border-radius: 10px; padding: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; &:hover:not(:disabled) { background: #16a34a; } &:disabled { opacity: 0.4; cursor: not-allowed; } }
+.cq-btn-skip { background: none; border: 1px solid $border; border-radius: 10px; padding: 10px; cursor: pointer; &:hover { background: $bg; } }
+
+/* ── Mobile Responsive ── */
+@media (max-width: 860px) {
+  .cq-layout { grid-template-columns: 1fr; }
+  .cq-list-panel { position: relative; top: 0; max-height: none; overflow-y: visible; }
+}

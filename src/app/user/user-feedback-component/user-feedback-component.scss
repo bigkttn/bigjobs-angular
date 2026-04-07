@@ -1,0 +1,96 @@
+.feedback-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  font-family: sans-serif;
+  background-color: #f8f9fa; 
+  min-height: calc(100vh - 100px); 
+}
+
+.feedback-card {
+  background: white;
+  width: 100%;
+  max-width: 600px;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+
+  .header {
+    text-align: center;
+    margin-bottom: 25px;
+
+    h2 {
+      margin: 0;
+      color: #333;
+      font-size: 1.8rem;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #444;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+      resize: vertical; 
+
+      &:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+      }
+    }
+  }
+
+  .actions {
+    text-align: center; /* จัดปุ่มให้อยู่ตรงกลาง */
+    margin-top: 10px;
+
+    .btn-submit {
+      width: 100%; /* ให้ปุ่มกว้างเต็มกรอบเพื่อความสวยงาม */
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 14px 25px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+
+      &:hover:not(:disabled) {
+        background-color: #0056b3;
+        transform: translateY(-2px);
+      }
+
+      &:disabled {
+        background-color: #aaa;
+        cursor: not-allowed;
+      }
+
+      &.loading {
+        opacity: 0.8;
+      }
+    }
+  }
+}

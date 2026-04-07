@@ -1,0 +1,106 @@
+<div class="public-profile-wrapper">
+
+    <!-- Back Button -->
+    <button class="back-btn" (click)="goBack()">
+        <i class="fas fa-arrow-left"></i> ย้อนกลับ
+    </button>
+
+    <div *ngIf="isLoading" class="loading-state">
+        <p>Loading...</p>
+    </div>
+
+    <div *ngIf="!isLoading" class="profile-container">
+
+        <!-- SIDEBAR -->
+        <aside class="company-sidebar">
+            <div class="card-content">
+
+                <div class="cover-image"
+                    [style.background-image]="'url(' + (companyData.cover_image || 'https://placehold.co/600x200') + ')'">
+                </div>
+
+                <div class="profile-header">
+                    <div class="logo-wrapper">
+                        <img [src]="companyData.logo_image || 'https://placehold.co/150'" alt="Logo"
+                            class="company-logo">
+                    </div>
+
+                    <div *ngIf="verificationStatus === 'APPROVED'" class="verified-badge">
+                        <i class="fas fa-check-circle"></i> Verified Company
+                    </div>
+
+                    <h1 class="company-name">{{ companyData.company_name || 'Company Name' }}</h1>
+                    <p class="slogan">{{ companyData.brief_history || '' }}</p>
+                </div>
+
+                <div class="contact-section">
+                    <h3>Contact Info</h3>
+
+                    <div class="info-row" *ngIf="companyData.business_type">
+                        <i class="fas fa-building"></i>
+                        <div class="info-content">
+                            <span class="label">Business Type</span>
+                            <span>{{ companyData.business_type }}</span>
+                        </div>
+                    </div>
+
+                    <div class="info-row" *ngIf="companyData.mobile_phone">
+                        <i class="fas fa-phone"></i>
+                        <div class="info-content">
+                            <span class="label">Phone</span>
+                            <span>{{ companyData.mobile_phone }}</span>
+                        </div>
+                    </div>
+
+                    <div class="info-row" *ngIf="companyData.company_email">
+                        <i class="fas fa-envelope"></i>
+                        <div class="info-content">
+                            <span class="label">Email</span>
+                            <span>{{ companyData.company_email }}</span>
+                        </div>
+                    </div>
+
+                    <div class="info-row" *ngIf="companyData.contact_information">
+                        <i class="fas fa-user"></i>
+                        <div class="info-content">
+                            <span class="label">Contact Person</span>
+                            <span>{{ companyData.contact_information }}</span>
+                        </div>
+                    </div>
+
+                    <hr>
+                    <h3>Location</h3>
+                    <p>
+                        <b>{{ companyData.province }}</b>
+                        {{ companyData.district }} {{ companyData.sub_district }} {{ companyData.postcode }}
+                    </p>
+                    <p class="text-muted small">{{ companyData.full_address }}</p>
+
+                    <div id="public-map" class="map-container"></div>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- MAIN: Job Posts -->
+        <main class="main-content">
+            <h2 class="section-title">Open Positions ({{ companyPosts.length }})</h2>
+
+            <div *ngIf="companyPosts.length === 0" class="empty-state">
+                <p>ยังไม่มีตำแหน่งงานที่เปิดรับสมัคร</p>
+            </div>
+
+            <article class="job-card" *ngFor="let post of companyPosts">
+                <div class="job-info">
+                    <h3>{{ post.job_position }}</h3>
+                    <p class="salary">💰 {{ post.salary_range }}</p>
+                    <p class="desc">{{ post.job_description }}</p>
+                </div>
+                <button class="btn-pill-black btn-sm" (click)="viewJobDetail(post.post_id)">
+                    ดูรายละเอียด
+                </button>
+            </article>
+        </main>
+
+    </div>
+</div>

@@ -1,0 +1,207 @@
+.admin-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #e2e2e2; // สีพื้นหลังตามดีไซน์
+  border-radius: 15px;
+  min-height: 80vh;
+}
+
+.header-desc {
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #333;
+}
+
+.company-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 15px 30px;
+  margin-bottom: 15px;
+  border-radius: 50px; // ขอบมนแบบแคปซูล
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.company-details {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* ส่วนจัดการรูปโลโก้และไอคอนตึก */
+.company-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  background: #f0f0f0;
+  width: 60px;       /* ความกว้างคงที่ */
+  height: 60px;      /* ความสูงคงที่ */
+  border-radius: 10px;
+  overflow: hidden;  /* ตัดส่วนที่ล้นออก */
+
+  span {
+    line-height: 1;
+  }
+
+  .custom-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ทำให้รูปพอดีกรอบโดยไม่เสียสัดส่วน */
+    border-radius: 10px;
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+
+  .company-name {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #000;
+  }
+
+  .date-text {
+    font-size: 0.85rem;
+    color: #777;
+    margin-top: 5px;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+
+  .btn {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 30px; // ปุ่มขอบมน
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    text-decoration: none; // เอาขีดเส้นใต้ออกจากแท็ก <a>
+    display: inline-block;
+    font-size: 1rem;
+    transition: transform 0.2s;
+    text-align: center;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  .approve {
+    background-color: #1a9e26; // สีเขียว
+  }
+
+  .reject {
+    background-color: #b50000; // สีแดง
+  }
+
+  .see-info {
+    background-color: #000000; // สีดำ
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 50px;
+  color: #666;
+  font-size: 1.2rem;
+}
+
+/* (โค้ด CSS ของเดิมที่มีอยู่แล้วปล่อยไว้เหมือนเดิมครับ) */
+
+/* 🌟 สไตล์สำหรับ Popup Modal 🌟 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5); /* พื้นหลังสีดำโปร่งแสง */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000; /* ให้อยู่บนสุดเสมอ */
+}
+
+.modal-content {
+  background-color: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+
+  h3 {
+    margin-top: 0;
+    color: #333;
+    text-align: center;
+  }
+
+  p {
+    color: #666;
+    margin-bottom: 10px;
+  }
+
+  textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    resize: vertical;
+    margin-bottom: 20px;
+    box-sizing: border-box; /* ไม่ให้กว้างเกินขอบ */
+    font-family: inherit;
+
+    &:focus {
+      outline: none;
+      border-color: #007bff; /* สีขอบตอนกดพิมพ์ */
+    }
+  }
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end; /* ดันปุ่มไปทางขวา */
+  gap: 15px;
+
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  .btn-cancel {
+    background-color: #e0e0e0;
+    color: #333;
+  }
+
+  .btn-confirm {
+    color: white;
+  }
+
+  .approve-color {
+    background-color: #1a9e26; // ปุ่มสีเขียวตอน Approve
+  }
+
+  .reject-color {
+    background-color: #b50000; // ปุ่มสีแดงตอน Reject
+  }
+}

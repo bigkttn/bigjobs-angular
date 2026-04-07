@@ -1,0 +1,624 @@
+<!-- profile.html — layout matches the BIGJOBs mockup (4-column grid) -->
+<div class="profile-container">
+
+    <!-- TOP BAR: visibility toggle + edit/save buttons -->
+    <div class="profile-topbar">
+        <div class="privacy-wrapper">
+            <label class="switch">
+                <input type="checkbox" [checked]="isVisible" (change)="toggleVisibility($event)">
+                <span class="slider round"></span>
+            </label>
+            <span [class]="isVisible ? 'badge-public' : 'badge-private'">
+                {{ isVisible ? '🟢 สาธารณะ' : '🔴 ส่วนตัว' }}
+            </span>
+        </div>
+
+        <div class="action-buttons">
+            <button *ngIf="!isEditMode" class="btn btn-edit" (click)="startEditing()">
+                <i class="fas fa-pencil-alt"></i> แก้ไขข้อมูล
+            </button>
+            <div *ngIf="isEditMode" class="edit-actions">
+                <button class="btn btn-cancel" (click)="cancelEditing()">ยกเลิก</button>
+                <button class="btn btn-save" (click)="saveProfile()" [disabled]="isLoading">
+                    <i class="fas fa-save"></i> {{ isLoading ? 'กำลังบันทึก...' : 'บันทึก' }}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN 4-COLUMN GRID -->
+    <div class="profile-grid">
+
+        <!-- ══════════════════════════════════════
+         COLUMN 1 — Personal Information
+    ══════════════════════════════════════ -->
+        <div class="col-card col-personal">
+            <h3 class="col-title">Personal Information</h3>
+
+            <!-- Profile photo -->
+            <div class="profile-image-wrapper" [class.editable]="isEditMode"
+                (click)="isEditMode && profileinput.click()">
+                <img [src]="currentProfileUrl" alt="Profile" class="profile-img">
+                <div class="overlay" *ngIf="isEditMode">
+                    <i class="fas fa-camera"></i>
+                    <span>เปลี่ยนรูป</span>
+                </div>
+                <input type="file" #profileinput (change)="onImageSelected($event)" accept="image/*" hidden>
+            </div>
+
+            <!-- Name & email -->
+            <div class="profile-name-block">
+                <h2 *ngIf="!isEditMode">{{ user.fullname || 'ระบุชื่อ-นามสกุล' }}</h2>
+                <input *ngIf="isEditMode" type="text" [(ngModel)]="user.fullname" class="input-name"
+                    placeholder="ชื่อ-นามสกุล">
+                <p class="email-text"><i class="fas fa-envelope"></i> {{ user.email }}</p>
+            </div>
+
+            <hr class="divider">
+
+            <!-- About section -->
+            <div class="section-label">About</div>
+            <div class="info-list">
+                <div class="info-row">
+                    <span class="info-key">Gender:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.gender }}</span>
+                    <select *ngIf="isEditMode" [(ngModel)]="user.gender" class="inline-input">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Age:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.age }}</span>
+                    <input *ngIf="isEditMode" type="number" [(ngModel)]="user.age" class="inline-input">
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Military Status:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.military_status }}</span>
+                    <select *ngIf="isEditMode" [(ngModel)]="user.military_status" class="inline-input">
+                        <option value="Exempted">Completed/Exempted</option>
+                        <option value="Not Yet Drafted">Not Yet Drafted</option>
+                    </select>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Date of Birth:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.date_of_birth | date:'dd MMMM yyyy' }}</span>
+                    <input *ngIf="isEditMode" type="date" [(ngModel)]="user.date_of_birth" class="inline-input">
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Nationality:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.nationality }}</span>
+                    <input *ngIf="isEditMode" type="text" [(ngModel)]="user.nationality" class="inline-input">
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Religion:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.religion }}</span>
+                    <input *ngIf="isEditMode" type="text" [(ngModel)]="user.religion" class="inline-input">
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Height:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.height }} cm</span>
+                    <input *ngIf="isEditMode" type="number" [(ngModel)]="user.height" class="inline-input">
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Weight:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.weight }} kg</span>
+                    <input *ngIf="isEditMode" type="number" [(ngModel)]="user.weight" class="inline-input">
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Disability Status:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.disability_status || 'None' }}</span>
+                    <input *ngIf="isEditMode" type="text" [(ngModel)]="user.disability_status" class="inline-input">
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Marital Status:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.marital_status }}</span>
+                    <select *ngIf="isEditMode" [(ngModel)]="user.marital_status" class="inline-input">
+                        <option value="Single">Single</option>
+                        <option value="Married">Married</option>
+                    </select>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Mobile Phone:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.mobile_phone }}</span>
+                    <input *ngIf="isEditMode" type="tel" [(ngModel)]="user.mobile_phone" class="inline-input">
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Contact section -->
+            <div class="section-label">Contact</div>
+            <div class="info-list">
+                <div class="info-row">
+                    <span class="info-key">LINE ID:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.line_id }}</span>
+                    <input *ngIf="isEditMode" type="text" [(ngModel)]="user.line_id" class="inline-input">
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Country:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.country || 'Thailand' }}</span>
+                    <input *ngIf="isEditMode" type="text" [(ngModel)]="user.country" class="inline-input">
+                </div>
+                <div class="info-row full">
+                    <span class="info-key">Current Address:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.address }}</span>
+                    <textarea *ngIf="isEditMode" [(ngModel)]="user.address" rows="2" class="inline-input"></textarea>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Province:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.province }}</span>
+                    <input *ngIf="isEditMode" type="text" [(ngModel)]="user.province" class="inline-input">
+                </div>
+                <div class="info-row">
+                    <span class="info-key">District:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.district }}</span>
+                    <input *ngIf="isEditMode" type="text" [(ngModel)]="user.district" class="inline-input">
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Sub-district:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.sub_district }}</span>
+                    <input *ngIf="isEditMode" type="text" [(ngModel)]="user.sub_district" class="inline-input">
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Postal Code:</span>
+                    <span *ngIf="!isEditMode" class="info-val">{{ user.postal_code }}</span>
+                    <input *ngIf="isEditMode" type="text" [(ngModel)]="user.postal_code" class="inline-input">
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+         COLUMN 2 — Job Preferences
+    ══════════════════════════════════════ -->
+        <div class="col-card col-job">
+            <h3 class="col-title">Job Preferences</h3>
+
+            <!-- Job Titles -->
+            <div class="section-label">Job Title</div>
+            <div class="jobtitle-list">
+                <div *ngFor="let jt of jobtitleslist; let i = index" class="jobtitle-item">
+                    <span>{{ i + 1 }}. {{ jt.job_name }}</span>
+                    <div class="item-actions" *ngIf="isEditMode">
+                        <button class="btn-icon" (click)="startEditJobtitle(jt)" title="แก้ไข"><i
+                                class="fas fa-pen"></i></button>
+                        <button class="btn-icon danger" (click)="deleteJobtitle(jt.jobtitle_id)" title="ลบ"><i
+                                class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Job Title (edit mode) -->
+            <div *ngIf="isEditMode" class="add-form">
+                <input type="text" [(ngModel)]="newJobtitle.jobtitle_name" placeholder="ชื่อตำแหน่งงาน"
+                    class="inline-input">
+                <button *ngIf="!isEditingJobtitle" (click)="insertJobtitle()" class="btn-add-small">+ เพิ่ม</button>
+                <div *ngIf="isEditingJobtitle" class="inline-edit-actions">
+                    <button (click)="updateJobtitleData()" class="btn-add-small save">บันทึก</button>
+                    <button (click)="cancelEditJobtitle()" class="btn-add-small cancel">ยกเลิก</button>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Type of Work pills -->
+            <div class="section-label">Type Of Work</div>
+            <div class="work-type-container">
+                <button type="button" [class.active-pill]="user.type_of_work === 'Full-time'"
+                    [class.inactive-pill]="user.type_of_work !== 'Full-time'"
+                    (click)="isEditMode && (user.type_of_work = 'Full-time')"
+                    [style.cursor]="isEditMode ? 'pointer' : 'default'">Full-time</button>
+                <button type="button" [class.active-pill]="user.type_of_work === 'Freelance'"
+                    [class.inactive-pill]="user.type_of_work !== 'Freelance'"
+                    (click)="isEditMode && (user.type_of_work = 'Freelance')"
+                    [style.cursor]="isEditMode ? 'pointer' : 'default'">Freelance</button>
+                <button type="button" [class.active-pill]="user.type_of_work === 'Part-time'"
+                    [class.inactive-pill]="user.type_of_work !== 'Part-time'"
+                    (click)="isEditMode && (user.type_of_work = 'Part-time')"
+                    [style.cursor]="isEditMode ? 'pointer' : 'default'">Part-time</button>
+                <button type="button" [class.active-pill]="user.type_of_work === 'Internship'"
+                    [class.inactive-pill]="user.type_of_work !== 'Internship'"
+                    (click)="isEditMode && (user.type_of_work = 'Internship')"
+                    [style.cursor]="isEditMode ? 'pointer' : 'default'">Internship</button>
+                <button type="button" [class.active-pill]="user.type_of_work === 'Contract'"
+                    [class.inactive-pill]="user.type_of_work !== 'Contract'"
+                    (click)="isEditMode && (user.type_of_work = 'Contract')"
+                    [style.cursor]="isEditMode ? 'pointer' : 'default'">Contract</button>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Desired Salary -->
+            <div class="section-label">Desired salary (baht)</div>
+            <div class="salary-display" *ngIf="!isEditMode">{{ user.desired_salary | number }} บาท</div>
+            <input *ngIf="isEditMode" type="number" [(ngModel)]="user.desired_salary" class="inline-input">
+
+            <hr class="divider">
+
+            <!-- Desired Work Location -->
+            <div class="section-label">Desired work location</div>
+            <div *ngIf="!isEditMode" class="info-val">{{ user.desired_work_location }}</div>
+            <input *ngIf="isEditMode" type="text" [(ngModel)]="user.desired_work_location" class="inline-input">
+
+            <hr class="divider">
+
+            <!-- Available Start Date -->
+            <div class="section-label">Available start date</div>
+            <div *ngIf="!isEditMode" class="info-val">{{ user.available_start_date | date:'d MMMM yyyy' }}</div>
+            <input *ngIf="isEditMode" type="date" [(ngModel)]="user.available_start_date" class="inline-input">
+
+            <hr class="divider">
+
+            <!-- Education Timeline -->
+            <div class="section-label">Education</div>
+
+            <!-- Education list (view mode: timeline) -->
+            <div class="edu-timeline" *ngIf="!isEditMode">
+                <div *ngFor="let edu of educationlist" class="edu-timeline-item">
+                    <div class="edu-dot"></div>
+                    <div class="edu-content">
+                        <div class="edu-level">{{ edu.level }}</div>
+                        <div class="edu-institution">{{ edu.institution }}</div>
+                        <div class="edu-sub">{{ edu.faculty }}{{ edu.major ? ' — ' + edu.major : '' }}</div>
+                        <div class="edu-year">{{ edu.year_start }} – {{ edu.year_end }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education CRUD (edit mode) -->
+            <div *ngIf="isEditMode" class="edu-edit-section">
+                <div *ngFor="let edu of educationlist" class="edu-edit-item">
+                    <span>{{ edu.level }} — {{ edu.institution }}</span>
+                    <div class="item-actions">
+                        <button class="btn-icon" (click)="startEditEducation(edu)"><i class="fas fa-pen"></i></button>
+                        <button class="btn-icon danger" (click)="deleteEducation(edu.education_id)"><i
+                                class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="add-form edu-add-form">
+                    <input type="text" [(ngModel)]="newEducation.level" placeholder="ระดับการศึกษา"
+                        class="inline-input">
+                    <input type="text" [(ngModel)]="newEducation.institution" placeholder="ชื่อสถาบัน"
+                        class="inline-input">
+                    <input type="text" [(ngModel)]="newEducation.faculty" placeholder="คณะ" class="inline-input">
+                    <input type="text" [(ngModel)]="newEducation.major" placeholder="สาขา" class="inline-input">
+                    <div class="year-row">
+                        <select [(ngModel)]="newEducation.start_date" class="inline-input">
+                            <option value="">เริ่มปี</option>
+                            <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+                        </select>
+                        <select [(ngModel)]="newEducation.end_date" class="inline-input">
+                            <option value="">จบปี</option>
+                            <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+                        </select>
+                    </div>
+                    <button *ngIf="!isEditingEdu" (click)="addEducation()" class="btn-add-small">+
+                        เพิ่มการศึกษา</button>
+                    <div *ngIf="isEditingEdu" class="inline-edit-actions">
+                        <button (click)="updateEducationData()" class="btn-add-small save">บันทึก</button>
+                        <button (click)="cancelEditEducation()" class="btn-add-small cancel">ยกเลิก</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+         COLUMN 3 — Skills
+    ══════════════════════════════════════ -->
+        <div class="col-card col-skills">
+            <h3 class="col-title">Skills</h3>
+
+            <!-- Specific Skills -->
+            <div class="section-label">specific skills</div>
+            <div class="skills-list">
+                <div *ngFor="let skill of skillslist; let i = index" class="skill-item">
+                    <span>{{ i + 1 }}. {{ skill.skill_name }}
+                        <span class="skill-cat" *ngIf="skill.skill_category"> ({{ skill.skill_category }})</span>
+                    </span>
+                    <div class="item-actions" *ngIf="isEditMode">
+                        <button class="btn-icon" (click)="startEditSkill(skill)"><i class="fas fa-pen"></i></button>
+                        <button class="btn-icon danger" (click)="deleteSkill(skill.skill_id)"><i
+                                class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="isEditMode" class="add-form">
+                <input type="text" [(ngModel)]="newSkill.skill_name" placeholder="ชื่อ skill" class="inline-input">
+                <input type="text" [(ngModel)]="newSkill.skill_category" placeholder="ประเภท" class="inline-input">
+                <input type="text" [(ngModel)]="newSkill.skill_detail" placeholder="รายละเอียด" class="inline-input">
+                <button *ngIf="!isEditingSkill" (click)="insertSkill()" class="btn-add-small">+ เพิ่ม skill</button>
+                <div *ngIf="isEditingSkill" class="inline-edit-actions">
+                    <button (click)="updateSkillData()" class="btn-add-small save">บันทึก</button>
+                    <button (click)="cancelEditSkill()" class="btn-add-small cancel">ยกเลิก</button>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Typing Speed -->
+            <div class="section-label">Typing speed (wpm)</div>
+
+            <!-- แสดงทุกรายการ ไม่กรองภาษา -->
+            <div *ngFor="let t of typingSpeedslist" class="typing-row">
+                <span class="typing-val">{{ t.typing_language }} – {{ t.typing_wpm }} wpm</span>
+                <div class="item-actions" *ngIf="isEditMode">
+                    <button class="btn-icon" (click)="startEditTyping(t)"><i class="fas fa-pen"></i></button>
+                    <button class="btn-icon danger" (click)="deleteTyping(t.typing_id)"><i
+                            class="fas fa-trash"></i></button>
+                </div>
+            </div>
+
+            <div *ngIf="typingSpeedslist.length === 0 && !isEditMode" class="empty-hint">ยังไม่มีข้อมูล</div>
+
+            <div *ngIf="isEditMode" class="add-form">
+                <select [(ngModel)]="newTyping.typing_language" class="inline-input">
+                    <option value="">เลือกภาษา</option>
+                    <option value="Thai">Thai (ไทย)</option>
+                    <option value="English">English (อังกฤษ)</option>
+                    <option value="Chinese">Chinese (จีน)</option>
+                    <option value="Japanese">Japanese (ญี่ปุ่น)</option>
+                </select>
+                <input type="number" [(ngModel)]="newTyping.typing_wpm" placeholder="ความเร็ว (wpm)"
+                    class="inline-input" min="0">
+                <button *ngIf="!isEditingTyping" (click)="insertTypingSpeed()" class="btn-add-small">+ เพิ่ม</button>
+                <div *ngIf="isEditingTyping" class="inline-edit-actions">
+                    <button (click)="updateTypingData()" class="btn-add-small save">บันทึก</button>
+                    <button (click)="cancelEditTyping()" class="btn-add-small cancel">ยกเลิก</button>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Experiences -->
+            <div class="section-label">Projects, Achievements, and Other Experiences</div>
+            <ul class="experience-list">
+                <li *ngFor="let exp of experienceslist" class="exp-item">
+                    <div class="exp-content">
+                        <span class="exp-title">{{ exp.ex_title }}</span>
+                        <span class="exp-desc" *ngIf="exp.ex_description">{{ exp.ex_description }}</span>
+                        <span class="exp-date" *ngIf="exp.start_date || exp.end_date">
+                            {{ exp.start_date | date:'d MMM yyyy' }}
+                            <ng-container *ngIf="exp.end_date"> – {{ exp.end_date | date:'d MMM yyyy' }}</ng-container>
+                        </span>
+                    </div>
+                    <div class="item-actions" *ngIf="isEditMode">
+                        <button class="btn-icon" (click)="startEditExperience(exp)"><i class="fas fa-pen"></i></button>
+                        <button class="btn-icon danger" (click)="deleteExperience(exp.experience_id)"><i
+                                class="fas fa-trash"></i></button>
+                    </div>
+                </li>
+            </ul>
+            <div *ngIf="isEditMode" class="add-form">
+                <input type="text" [(ngModel)]="newExperience.ex_title" placeholder="ชื่อประสบการณ์"
+                    class="inline-input">
+                <input type="text" [(ngModel)]="newExperience.ex_description" placeholder="รายละเอียด"
+                    class="inline-input">
+                <input type="text" [(ngModel)]="newExperience.type" placeholder="ประเภท" class="inline-input">
+                <input type="date" [(ngModel)]="newExperience.start_date" class="inline-input">
+                <input type="date" [(ngModel)]="newExperience.end_date" class="inline-input">
+                <button *ngIf="!isEditingExperiences" (click)="InsertExperience()" class="btn-add-small">+
+                    เพิ่ม</button>
+                <div *ngIf="isEditingExperiences" class="inline-edit-actions">
+                    <button (click)="updateExperienceData()" class="btn-add-small save">บันทึก</button>
+                    <button (click)="cancelEditExperience()" class="btn-add-small cancel">ยกเลิก</button>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Language Proficiency -->
+            <div class="section-label">Language Proficiency</div>
+            <ul class="lang-list">
+                <li *ngFor="let lang of languageProficiencieslist" class="lang-item">
+                    <span>{{ lang.language }}: {{ lang.level }}
+                        <span *ngIf="lang.test_name"> ({{ lang.test_name }} {{ lang.score }})</span>
+                    </span>
+                    <div class="item-actions" *ngIf="isEditMode">
+                        <button class="btn-icon" (click)="startLanguageProficiencies(lang)"><i
+                                class="fas fa-pen"></i></button>
+                        <button class="btn-icon danger" (click)="deleteLanguageProficiency(lang.lang_id)"><i
+                                class="fas fa-trash"></i></button>
+                    </div>
+                </li>
+            </ul>
+            <div *ngIf="isEditMode" class="add-form">
+                <input type="text" [(ngModel)]="newLanguageProficiency.language" placeholder="ภาษา"
+                    class="inline-input">
+                <input type="text" [(ngModel)]="newLanguageProficiency.level" placeholder="ระดับ" class="inline-input">
+                <input type="text" [(ngModel)]="newLanguageProficiency.test_name" placeholder="ชื่อการทดสอบ"
+                    class="inline-input">
+                <input type="text" [(ngModel)]="newLanguageProficiency.score" placeholder="คะแนน" class="inline-input">
+                <button *ngIf="!isEditingLanguage" (click)="insertLanguageProficiency()" class="btn-add-small">+
+                    เพิ่ม</button>
+                <div *ngIf="isEditingLanguage" class="inline-edit-actions">
+                    <button (click)="updateLanguageProficiency()" class="btn-add-small save">บันทึก</button>
+                    <button (click)="cancelEditLanguageProficiency()" class="btn-add-small cancel">ยกเลิก</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+         COLUMN 4 — Files & Actions
+    ══════════════════════════════════════ -->
+        <div class="col-card col-files">
+            <h3 class="col-title">Documents</h3>
+
+            <!-- Hidden file inputs — one per category -->
+            <input type="file" #resumeInput (change)="onFileUpload($event, 'resume')" hidden
+                accept=".pdf,.doc,.docx,image/*">
+            <input type="file" #transcriptInput (change)="onFileUpload($event, 'transcript')" hidden
+                accept=".pdf,.doc,.docx,image/*">
+            <input type="file" #portfolioInput (change)="onFileUpload($event, 'portfolio')" hidden
+                accept=".pdf,.doc,.docx,image/*">
+            <input type="file" #certInput (change)="onFileUpload($event, 'certificate')" hidden
+                accept=".pdf,.doc,.docx,image/*">
+
+            <div class="file-slot-list">
+
+                <!-- Resume -->
+                <div class="file-slot">
+                    <div class="file-slot-label"><i class="fas fa-file-alt"></i> Resume file</div>
+                    <div class="uploaded-files">
+                        <ng-container *ngFor="let file of filesList">
+                            <div *ngIf="file.file_category === 'resume'" class="uploaded-file-row">
+                                <button class="file-view-link" (click)="openFileModal(file)"
+                                    title="{{ file.file_name }}">
+                                    <i [class]="getFileIcon(file.file_type)"></i>
+                                    <span class="file-name-text">{{ file.file_name }}</span>
+                                    <span class="file-open-badge">เปิด</span>
+                                </button>
+                                <button class="btn-icon danger" (click)="deleteFile(file.file_id)" title="ลบ">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </ng-container>
+                    </div>
+                    <button class="btn-file-upload" (click)="resumeInput.click()" [disabled]="isLoading">
+                        <i class="fas fa-upload"></i> อัปโหลด
+                    </button>
+                </div>
+
+                <!-- Transcript -->
+                <div class="file-slot">
+                    <div class="file-slot-label"><i class="fas fa-graduation-cap"></i> Transcript file</div>
+                    <div class="uploaded-files">
+                        <ng-container *ngFor="let file of filesList">
+                            <div *ngIf="file.file_category === 'transcript'" class="uploaded-file-row">
+                                <button class="file-view-link" (click)="openFileModal(file)"
+                                    title="{{ file.file_name }}">
+                                    <i [class]="getFileIcon(file.file_type)"></i>
+                                    <span class="file-name-text">{{ file.file_name }}</span>
+                                    <span class="file-open-badge">เปิด</span>
+                                </button>
+                                <button class="btn-icon danger" (click)="deleteFile(file.file_id)" title="ลบ">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </ng-container>
+                    </div>
+                    <button class="btn-file-upload" (click)="transcriptInput.click()" [disabled]="isLoading">
+                        <i class="fas fa-upload"></i> อัปโหลด
+                    </button>
+                </div>
+
+                <!-- Portfolio -->
+                <div class="file-slot">
+                    <div class="file-slot-label"><i class="fas fa-briefcase"></i> Portfolio file</div>
+                    <div class="uploaded-files">
+                        <ng-container *ngFor="let file of filesList">
+                            <div *ngIf="file.file_category === 'portfolio'" class="uploaded-file-row">
+                                <button class="file-view-link" (click)="openFileModal(file)"
+                                    title="{{ file.file_name }}">
+                                    <i [class]="getFileIcon(file.file_type)"></i>
+                                    <span class="file-name-text">{{ file.file_name }}</span>
+                                    <span class="file-open-badge">เปิด</span>
+                                </button>
+                                <button class="btn-icon danger" (click)="deleteFile(file.file_id)" title="ลบ">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </ng-container>
+                    </div>
+                    <button class="btn-file-upload" (click)="portfolioInput.click()" [disabled]="isLoading">
+                        <i class="fas fa-upload"></i> อัปโหลด
+                    </button>
+                </div>
+
+                <!-- Certificate -->
+                <div class="file-slot">
+                    <div class="file-slot-label"><i class="fas fa-certificate"></i> Certificate file</div>
+                    <div class="uploaded-files">
+                        <ng-container *ngFor="let file of filesList">
+                            <div *ngIf="file.file_category === 'certificate'" class="uploaded-file-row">
+                                <button class="file-view-link" (click)="openFileModal(file)"
+                                    title="{{ file.file_name }}">
+                                    <i [class]="getFileIcon(file.file_type)"></i>
+                                    <span class="file-name-text">{{ file.file_name }}</span>
+                                    <span class="file-open-badge">เปิด</span>
+                                </button>
+                                <button class="btn-icon danger" (click)="deleteFile(file.file_id)" title="ลบ">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </ng-container>
+                    </div>
+                    <button class="btn-file-upload" (click)="certInput.click()" [disabled]="isLoading">
+                        <i class="fas fa-upload"></i> อัปโหลด
+                    </button>
+                </div>
+
+            </div><!-- end file-slot-list -->
+
+            <!-- <hr class="divider"> -->
+
+            <!-- Edit button -->
+            <!-- <div class="file-action-buttons">
+                <button *ngIf="!isEditMode" class="btn-file-edit" (click)="startEditing()">
+                    Edit
+                </button>
+                <div *ngIf="isEditMode" class="edit-actions-col">
+                    <button class="btn btn-cancel" (click)="cancelEditing()">ยกเลิก</button>
+                    <button class="btn btn-save" (click)="saveProfile()" [disabled]="isLoading">
+                        {{ isLoading ? 'บันทึก...' : 'บันทึก' }}
+                    </button>
+                </div>
+            </div> -->
+
+            <!-- <hr class="divider"> -->
+
+            <!-- Contact / Send -->
+            <!-- <div class="contact-box">
+                <div class="contact-title">Contact</div>
+                <button class="btn-send">Send</button>
+            </div> -->
+        </div>
+
+    </div><!-- end .profile-grid -->
+</div>
+
+<!-- ══════════════════════════════════════
+     FILE PREVIEW MODAL
+══════════════════════════════════════ -->
+<div class="file-modal-backdrop" *ngIf="previewFile" (click)="closeFileModal()">
+    <div class="file-modal-box" (click)="$event.stopPropagation()">
+
+        <!-- Header -->
+        <div class="file-modal-header">
+            <span class="file-modal-title">
+                <i [class]="getFileIcon(previewFile.file_type)"></i>
+                {{ previewFile.file_name }}
+            </span>
+            <div class="file-modal-actions">
+                <a [href]="previewFile.file_path" target="_blank" class="btn-modal-open">
+                    <i class="fas fa-external-link-alt"></i> เปิดในแท็บใหม่
+                </a>
+                <button class="btn-modal-close" (click)="closeFileModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Body: image preview -->
+        <div class="file-modal-body">
+            <ng-container *ngIf="isImageFile(previewFile.file_type); else nonImage">
+                <img [src]="previewFile.file_path" class="modal-img-preview" alt="preview">
+            </ng-container>
+            <ng-template #nonImage>
+                <!-- PDF / DOC: embed iframe -->
+                <iframe *ngIf="isPdfFile(previewFile.file_type)" [src]="previewFile.file_path | safeUrl"
+                    class="modal-iframe" frameborder="0">
+                </iframe>
+                <!-- ไฟล์อื่นที่ preview ไม่ได้ -->
+                <div *ngIf="!isPdfFile(previewFile.file_type)" class="modal-no-preview">
+                    <i class="fas fa-file fa-4x"></i>
+                    <p>ไม่สามารถแสดงตัวอย่างได้</p>
+                    <a [href]="previewFile.file_path" target="_blank" class="btn-modal-open large">
+                        <i class="fas fa-download"></i> เปิด / ดาวน์โหลด
+                    </a>
+                </div>
+            </ng-template>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,107 @@
+<div class="cq-page">
+
+    <!-- <div class="cq-progress">
+        <div class="cq-step done"><i class="fas fa-check"></i><span>สร้างโพสต์</span></div>
+        <div class="cq-progress-line done"></div>
+        <div class="cq-step active"><i class="fas fa-question"></i><span>สร้างคำถาม</span></div>
+        <div class="cq-progress-line"></div>
+        <div class="cq-step"><i class="fas fa-flag"></i><span>เสร็จสิ้น</span></div>
+    </div> -->
+
+    <div class="cq-layout">
+
+        <div class="cq-form-panel">
+            <div class="cq-form-header">
+                <h2>{{ editingId ? '✏️ แก้ไขคำถาม' : '➕ เพิ่มคำถามใหม่' }}</h2>
+                <p class="cq-form-sub">Post ID: #{{ postId }}</p>
+            </div>
+
+            <div class="cq-field">
+                <label class="cq-label">คำถาม <span class="req">*</span></label>
+                <textarea [(ngModel)]="newQuestion.question" class="cq-textarea" rows="3"
+                    placeholder="เช่น โปรแกรมใดต่อไปนี้เป็น Frontend Framework?"></textarea>
+            </div>
+
+            <div class="cq-field">
+                <label class="cq-label">ตัวเลือก <span class="req">*</span>
+                    <span class="cq-label-hint">(คลิกที่วงกลมเพื่อเลือกคำตอบที่ถูก)</span>
+                </label>
+                <div class="cq-choices">
+                    <div *ngFor="let c of newQuestion.choices; let i = index" class="cq-choice-row">
+                        <span class="cq-choice-num">{{ i + 1 }}</span>
+                        <input type="text" [(ngModel)]="c.choice" class="cq-choice-input" [class.correct]="c.correct"
+                            [placeholder]="'ตัวเลือกที่ ' + (i + 1)">
+
+                        <button class="cq-radio-btn" [class.selected]="c.correct" (click)="setCorrect(i)" type="button"
+                            [title]="c.correct ? 'คำตอบที่ถูก' : 'คลิกเพื่อตั้งเป็นคำตอบที่ถูก'">
+                        </button>
+
+                        <button class="cq-remove-btn" (click)="removeChoice(i)" *ngIf="newQuestion.choices.length > 2"
+                            type="button" title="ลบตัวเลือกนี้">
+                        </button>
+                    </div>
+                </div>
+                <button class="cq-add-choice-btn" (click)="addChoice()" *ngIf="newQuestion.choices.length < 6"
+                    type="button">
+                    + เพิ่มตัวเลือก
+                </button>
+            </div>
+
+            <div class="cq-error" *ngIf="errorMsg">
+                ⚠️ {{ errorMsg }}
+            </div>
+
+            <div class="cq-form-actions">
+                <button class="cq-btn-save" (click)="saveQuestion()" [disabled]="isLoading">
+                    <span *ngIf="!isLoading">
+                        💾 {{ editingId ? 'บันทึกการแก้ไข' : 'เพิ่มคำถาม' }}
+                    </span>
+                    <span *ngIf="isLoading" class="cq-loading"><span class="cq-spinner"></span> กำลังบันทึก...</span>
+                </button>
+                <button class="cq-btn-cancel" (click)="cancelEdit()" *ngIf="editingId !== null" type="button">
+                    ยกเลิก
+                </button>
+            </div>
+        </div>
+
+        <div class="cq-list-panel">
+            <div class="cq-list-header">
+                <h3>คำถามที่สร้างแล้ว</h3>
+                <span class="cq-count">{{ savedQuestions.length }} ข้อ</span>
+            </div>
+
+            <div class="cq-empty" *ngIf="savedQuestions.length === 0">
+                <div class="cq-empty-icon">🗒️</div>
+                <p>ยังไม่มีคำถาม<br>สร้างคำถามแรกได้เลย!</p>
+            </div>
+
+            <div *ngFor="let q of savedQuestions; let i = index" class="cq-q-card">
+                <div class="cq-q-header">
+                    <span class="cq-q-num">ข้อ {{ i + 1 }}</span>
+                    <div class="cq-q-actions">
+                        <button class="cq-q-edit" (click)="startEdit(q)" title="แก้ไข">✏️</button>
+                        <button class="cq-q-delete" (click)="deleteQuestion(q.question_id)" title="ลบ">🗑️</button>
+                    </div>
+                </div>
+                <p class="cq-q-text">{{ q.question }}</p>
+                <div class="cq-q-choices">
+                    <div *ngFor="let c of q.choices" class="cq-q-choice" [class.correct]="c.correct">
+                        <span class="cq-mini-dot" *ngIf="c.correct"></span>
+                        <span class="cq-mini-circle" *ngIf="!c.correct"></span>
+                        {{ c.choice }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="cq-bottom-actions">
+                <button class="cq-btn-finish" (click)="finish()" [disabled]="savedQuestions.length === 0">
+                    ✅ เสร็จสิ้น
+                </button>
+                <button class="cq-btn-skip" (click)="skipQuestions()">
+                    ข้าม →
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>

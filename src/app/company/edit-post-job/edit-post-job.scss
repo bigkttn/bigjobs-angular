@@ -1,0 +1,126 @@
+// ตัวแปรสีสำหรับฟอร์ม 
+$form-bg: #ffffff;
+$border-color: #e5e7eb;
+$text-main: #1f2937;
+$text-muted: #6b7280;
+$primary-cyan: #00E5FF;
+$primary-cyan-hover: #00cce6;
+
+.post-form-container {
+  background-color: $form-bg;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 20px; 
+  padding: 40px;
+  max-width: 950px;
+  margin: 40px auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04); 
+  
+  * { font-family: 'Nunito', sans-serif; }
+
+  // --- ส่วน Header ฟอร์ม ---
+  .form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid $border-color;
+
+    .form-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: $text-main;
+    }
+
+    // ปุ่ม Save Changes
+    .btn-next {
+      background-color: $primary-cyan;
+      color: #000;
+      border: none; 
+      border-radius: 8px;
+      padding: 10px 28px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 229, 255, 0.2); 
+      transition: all 0.3s ease;
+      
+      &:hover {
+        background-color: $primary-cyan-hover;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 229, 255, 0.3);
+      }
+      
+      &:active {
+        transform: translateY(0);
+      }
+
+      &:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+      }
+    }
+  }
+
+  // --- การจัด Layout ---
+  .post-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .form-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px; 
+  }
+
+  // --- สไตล์ของช่องกรอกข้อมูล ---
+  .form-group {
+    display: flex; 
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+      font-weight: 700;
+      color: $text-main;
+      font-size: 14px;
+    }
+
+    .form-control {
+      width: 100%;
+      border: 1.5px solid $border-color;
+      border-radius: 10px;
+      padding: 14px 16px; 
+      font-size: 15px;
+      background-color: #f9fafb; 
+      color: $text-main;
+      transition: all 0.3s ease;
+      resize: vertical;
+      
+      &::placeholder { color: #9ca3af; font-weight: 400; }
+      
+      &:focus { 
+        outline: none; 
+        border-color: $primary-cyan; 
+        background-color: #ffffff;
+        box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.15); 
+      }
+    }
+    
+    textarea.form-control {
+      min-height: 120px;
+      line-height: 1.5;
+    }
+  }
+}

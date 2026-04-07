@@ -1,0 +1,112 @@
+.admin-container {
+  padding: 30px;
+  font-family: sans-serif;
+  background-color: #f8f9fc;
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: 25px;
+
+  h2 {
+    margin: 0;
+    color: #333;
+    font-size: 1.8rem;
+  }
+
+  p {
+    color: #666;
+    margin-top: 5px;
+  }
+}
+
+.loading-state, .empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 1.1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.table-wrapper {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  overflow: hidden; /* ให้มุมขอบตารางโค้งตาม wrapper */
+}
+
+.feedback-table {
+  width: 100%;
+  border-collapse: collapse;
+  
+  th, td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+  }
+
+  th {
+    background-color: #f1f3f5;
+    color: #495057;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+  }
+
+  tbody tr {
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: #f8f9fa;
+    }
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .message-cell {
+    color: #333;
+    line-height: 1.5;
+    white-space: pre-wrap; /* ให้ข้อความขึ้นบรรทัดใหม่ตามที่ผู้ใช้พิมพ์มา */
+  }
+}
+
+/* ป้ายกำกับ (Badge) สวยๆ เอาไว้แยกสี */
+.badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  display: inline-block;
+  
+  &-user {
+    background-color: #e0f2fe; /* ฟ้าอ่อน */
+    color: #0284c7;
+  }
+
+  &-company {
+    background-color: #fce7f3; /* ชมพู/แดงอ่อน */
+    color: #be185d;
+  }
+}
+.btn-delete {
+  background-color: #fee2e2; /* พื้นหลังสีแดงอ่อน */
+  color: #ef4444; /* ตัวหนังสือสีแดงเข้ม */
+  border: 1px solid #fca5a5;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: bold;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #ef4444; /* โฮเวอร์แล้วเป็นสีแดงทึบ */
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+  }
+}

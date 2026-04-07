@@ -1,0 +1,61 @@
+<nav class="navbar">
+    <div class="nav-container">
+
+        <div class="brand">
+            <button class="menu-icon" (click)="toggleMenu()">☰</button>
+            <a [routerLink]="dashboardRoute" class="logo-text">BIGJOBs</a>
+        </div>
+
+        <div class="nav-links desktop-menu">
+
+            <ng-container *ngIf="userRole === 'guest'">
+                <a routerLink="/login" class="nav-btn-outline">Login</a>
+                <a routerLink="/register" class="nav-btn-primary">Sign Up</a>
+            </ng-container>
+
+            <ng-container *ngIf="userRole === 'seeker'">
+                <a routerLink="/userhome" class="nav-item" routerLinkActive="active">Home</a>
+                <!-- <a routerLink="user/UserToProfileCompany" class="nav-item" routerLinkActive="active">Feedback</a> -->
+                <a routerLink="user/UserFeedbackComponent" class="nav-item" routerLinkActive="active">Feedback</a>
+                <a routerLink="user/profile" class="nav-item" routerLinkActive="active">My Profile</a>
+
+
+                <!-- <div class="user-display">
+                    <span class="u-name">{{ userName }}</span>
+                </div> -->
+                <button (click)="onLogout()" class="nav-btn-logout">Log out</button>
+            </ng-container>
+
+            <ng-container *ngIf="userRole === 'company'">
+                <a routerLink="/companyhome" class="nav-item" routerLinkActive="active">Home</a>
+                <a routerLink="company/CompanyFeedbackComponent" class="nav-item" routerLinkActive="active">
+                    Feedback</a>
+                <a routerLink="company/post-job" class="nav-item" routerLinkActive="active">Post a Job</a>
+                <a routerLink="company/profile" class="nav-item" routerLinkActive="active">Company Profile</a>
+
+
+                <!-- <div class="user-display">
+                    <span class="u-name">{{ userName }}</span>
+                </div> -->
+                <button (click)="onLogout()" class="nav-btn-logout">Log out</button>
+            </ng-container>
+
+            <ng-container *ngIf="userRole === 'admin'">
+                <a routerLink="/admin/Feedbacks" class="nav-item">Feedbacks</a>
+                <a routerLink="/admin/CompanyVerification" class="nav-item">Company Verification</a>
+                <button (click)="onLogout()" class="nav-btn-logout">Log out</button>
+            </ng-container>
+
+        </div>
+    </div>
+</nav>
+
+<div class="menu-overlay" *ngIf="isMenuOpen" (click)="closeMenu()"></div>
+
+<div class="sidebar-menu" [class.open]="isMenuOpen">
+    <div class="sidebar-header">
+        <h3>Menu</h3>
+        <button class="close-btn" (click)="closeMenu()">✕</button>
+    </div>
+
+</div>

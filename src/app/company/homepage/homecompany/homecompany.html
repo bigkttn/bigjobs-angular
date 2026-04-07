@@ -1,0 +1,70 @@
+<div style="padding: 20px; max-width: 1200px; margin: 0 auto; font-family: sans-serif;">
+
+    <div *ngIf="isLoading" style="text-align: center; font-size: 1.2rem; color: #666; padding: 40px;">
+        กำลังโหลดข้อมูล... ⏳
+    </div>
+
+    <div *ngIf="!isLoading" style="display: flex; flex-direction: column; gap: 15px;">
+
+        <div *ngFor="let user of publicUsers"
+            style="display: flex; align-items: center; background: white; border: 1px solid #ddd; border-radius: 10px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); width: 100%; box-sizing: border-box;">
+
+            <img [src]="user.profile_image ? user.profile_image : 'https://placehold.co/150?text=No+Image'"
+                alt="Profile Image"
+                style="width: 200px; height: 200px; object-fit: cover; margin-right: 20px; border: 3px solid #f0f0f0; flex-shrink: 0;">
+
+            <div style="flex-grow: 1; text-align: left;">
+                <h3 style="margin: 0 0 5px 0; color: #333; font-size: 1.2rem;">{{ user.fullname }}</h3>
+
+                <h5 style="font-size: 0.9rem; color: #000000; margin: 0 0 10px 0; word-break: break-all;">
+                    Job Title: {{ user.JobTitle }}
+                </h5>
+
+                <p style="font-size: 0.9rem; color: #666; margin: 0 0 10px 0; word-break: break-all;">
+                    Military Status: {{ user.military_status }}
+                </p>
+
+                <p style="font-size: 0.9rem; color: #666; margin: 0 0 10px 0; word-break: break-all;">
+                    Date of Birth: {{ user.date_of_birth | date:'dd/MM/yyyy'}}
+                </p>
+
+                <p style="font-size: 0.9rem; color: #666; margin: 0 0 10px 0; word-break: break-all;">
+                    Nationality: {{ user.nationality }}
+                </p>
+
+                <p style="font-size: 0.9rem; color: #666; margin: 0 0 10px 0; word-break: break-all;">
+                    Religion: {{ user.religion }}
+                </p>
+
+                <p style="font-size: 0.9rem; color: #666; margin: 0 0 10px 0; word-break: break-all;">
+                    Height: {{ user.height }} cm
+                </p>
+
+                <p style="font-size: 0.9rem; color: #666; margin: 0 0 10px 0; word-break: break-all;">
+                    Weight: {{ user.weight }} kg
+                </p>
+                <!-- 
+                <span
+                    style="display: inline-block; background: #007bff; color: white; padding: 4px 15px; border-radius: 20px; font-size: 0.8rem; text-transform: uppercase; font-weight: bold;">
+                    {{ user.JobTitle }}
+                </span> -->
+            </div>
+
+            <div style="margin-left: 20px;">
+
+                <button *ngIf="user.is_visible == 1" [routerLink]="['/company/profile-user', user.uid]"
+                    style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.9rem; transition: 0.3s;">
+                    ดูโปรไฟล์ ➔
+                </button>
+
+                <button *ngIf="user.is_visible != 1"
+                    style="background: #f1f3f5; color: #868e96; border: 1px solid #dee2e6; padding: 10px 20px; border-radius: 6px; font-weight: bold; font-size: 0.9rem; cursor: not-allowed;">
+                    🔒 โปรไฟล์ส่วนตัว
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

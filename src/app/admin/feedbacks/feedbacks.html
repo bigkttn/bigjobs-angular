@@ -1,0 +1,45 @@
+<div class="admin-container">
+    <div class="header">
+        <h2>จัดการข้อเสนอแนะ (Feedbacks) 📥</h2>
+        <p>รายการข้อเสนอแนะและปัญหาที่แจ้งจากผู้ใช้งานและบริษัท</p>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-state">
+        กำลังโหลดข้อมูล... ⏳
+    </div>
+
+    <div class="table-wrapper" *ngIf="!isLoading">
+        <table class="feedback-table">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">รหัส</th>
+                    <th style="width: 120px;">ประเภทผู้ส่ง</th>
+                    <th>ข้อความ / ข้อเสนอแนะ</th>
+                    <th style="width: 150px;">วันที่ส่ง</th>
+                    <th style="width: 100px; text-align: center;">จัดการ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of feedbacks">
+                    <td class="text-center">#{{ item.feedback_id }}</td>
+                    <td class="text-center">
+                        <span class="badge" [ngClass]="item.sender_type === 'company' ? 'badge-company' : 'badge-user'">
+                            {{ item.sender_type === 'company' ? 'บริษัท' : 'ผู้สมัคร' }}
+                        </span>
+                    </td>
+                    <td class="message-cell">{{ item.message }}</td>
+                    <td class="text-center">{{ item.created_at | date:'dd/MM/yyyy HH:mm' }}</td>
+
+                    <td class="text-center">
+                        <button class="btn-delete" (click)="deleteFeedback(item.feedback_id)">ลบ 🗑️</button>
+                    </td>
+                </tr>
+                <tr *ngIf="feedbacks.length === 0">
+                    <td colspan="5" class="empty-state">
+                        ยังไม่มีข้อเสนอแนะในระบบ 📭
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="feedback-container">
+    <div class="feedback-card">
+        <div class="header">
+            <h2>ส่งข้อเสนอแนะถึงระบบ 🏢</h2>
+            <p class="subtitle">แจ้งปัญหาการใช้งาน หรือเสนอแนะฟีเจอร์ใหม่สำหรับฝั่งบริษัทผู้รับสมัครงาน</p>
+        </div>
+
+        <div class="form-group">
+            <label for="feedback-msg">รายละเอียดข้อเสนอแนะ / ปัญหา:</label>
+            <textarea id="feedback-msg" [(ngModel)]="feedbackMessage" rows="6"
+                placeholder="พิมพ์ข้อเสนอแนะ, ปัญหาในการลงประกาศงาน, หรือสิ่งที่อยากให้ระบบปรับปรุงได้ที่นี่...">
+      </textarea>
+        </div>
+
+        <div class="actions">
+            <button class="btn-submit" [disabled]="isSubmitting" [ngClass]="{'loading': isSubmitting}"
+                (click)="submitFeedback()">
+                {{ isSubmitting ? 'กำลังส่งข้อมูล...' : 'ส่งข้อเสนอแนะ 🚀' }}
+            </button>
+        </div>
+    </div>
+</div>

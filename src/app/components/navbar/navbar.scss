@@ -1,0 +1,197 @@
+// --- Import ฟอนต์ Nunito จาก Google Fonts ---
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+// --- บังคับใช้ฟอนต์ Nunito กับทุกองค์ประกอบในหน้านี้ ---
+* {
+  font-family: 'Nunito', sans-serif !important;
+}
+
+// --- Variables ---
+$bg-dark: #000000;
+$text-light: #FFFFFF;
+$text-dim: #cccccc;
+$glass-border: rgba(255, 255, 255, 0.15);
+$primary-btn-bg: #FFFFFF;
+$primary-btn-text: #000000;
+
+// --- Navbar Structure ---
+.navbar {
+  width: 100%;
+  height: 60px;
+  background-color: $bg-dark;
+  border-bottom: 1px solid $glass-border;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.nav-container {
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between; // แยกซ้ายขวา
+  align-items: center;
+}
+
+// --- Brand & Hamburger ---
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  .menu-icon {
+    background: none;
+    border: none;
+    color: $text-light;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 0;
+    
+    // ✅ ปกติซ่อนปุ่ม Hamburger (สำหรับ PC)
+    display: block; 
+
+    // ✅ จะโชว์ปุ่มก็ต่อเมื่อจอเล็กกว่า 768px (Mobile)
+    @media (max-width: 768px) {
+        display: block; 
+    }
+  }
+
+  .logo-text {
+    font-size: 28px;                     
+    font-weight: 800; // โลโก้ปรับให้หนาพิเศษ
+    color: $text-light;
+    text-decoration: none;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); // เอฟเฟกต์เรืองแสงแบบเดียวกับ Login
+  }
+}
+
+// --- ✅ DESKTOP MENU (แนวนอน) ---
+.desktop-menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  // ✅ ถ้าจอเล็กกว่า 768px ให้ซ่อนเมนูแนวนอนทิ้งไป
+  @media (max-width: 768px) {
+      display: none;
+  }
+
+  /* Style เดิมของ Desktop Links */
+  .nav-item {
+    font-size: 16px;
+    font-weight: 600;
+    color: $text-dim;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    padding: 5px 0;
+    &:hover, &.active { color: $text-light; }
+  }
+
+  // ✅ ปุ่ม Login (แบบกรอบใส)
+  .nav-btn-outline {
+    background: transparent;
+    border: 1px solid $text-light;
+    color: $text-light;
+    padding: 8px 20px;
+    border-radius: 24px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  // ✅ ปุ่ม Sign Up (แบบทึบ)
+  .nav-btn-primary {
+    background-color: $primary-btn-bg;
+    color: $primary-btn-text;
+    padding: 9px 24px;
+    border: 1px solid $primary-btn-bg; 
+    border-radius: 24px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    
+    &:hover { 
+      transform: translateY(-2px); 
+      box-shadow: 0 0 15px rgba(255,255,255,0.3); 
+    }
+  }
+
+  .user-display {
+    padding-left: 10px;
+    padding-right: 15px;
+    border-right: 1px solid $glass-border;
+    .u-name { color: $text-light; font-weight: 600; font-size: 14px; }
+  }
+
+  .nav-btn-logout {
+    background: transparent;
+    border: 1px solid $glass-border;
+    color: $text-dim;
+    padding: 8px 20px;
+    border-radius: 24px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    &:hover { border-color: $text-light; color: $text-light; background: rgba(255,255,255,0.05); }
+  }
+}
+
+// --- ✅ MOBILE SIDEBAR (สำหรับอนาคตและมือถือ) ---
+.menu-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1001;
+    animation: fadeIn 0.3s;
+}
+
+.sidebar-menu {
+    position: fixed;
+    top: 0; left: 0;
+    width: 280px;
+    height: 100%;
+    background-color: #1a1a1a;
+    z-index: 1002;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex; flex-direction: column;
+
+    &.open { transform: translateX(0); }
+}
+
+.sidebar-header {
+    padding: 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    background-color: #000; border-bottom: 1px solid #333;
+    h3 { color: #fff; margin: 0; font-size: 20px; font-weight: 700; }
+    .close-btn { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+}
+
+.sidebar-links {
+    padding: 20px;
+    display: flex; flex-direction: column; gap: 10px;
+    overflow-y: auto;
+
+    .user-info {
+        display: flex; align-items: center; gap: 10px; color: #fff; font-weight: bold; margin-bottom: 5px;
+        .avatar-placeholder { font-size: 24px; }
+    }
+    hr { width: 100%; border: 0; border-top: 1px solid #333; margin: 5px 0 15px 0; }
+
+    .side-item {
+        color: #ccc; text-decoration: none; font-size: 16px; padding: 12px 15px; font-weight: 600;
+        border-radius: 8px; transition: 0.2s; display: block;
+        &:hover { background-color: #333; color: #fff; }
+        &.highlight { background-color: #fff; color: #000; font-weight: 800; text-align: center; margin-top: 10px; }
+        &.logout { background: none; border: 1px solid #d33; color: #d33; margin-top: 20px; text-align: center; cursor: pointer; width: 100%; &:hover { background: #d33; color: white; } }
+    }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }

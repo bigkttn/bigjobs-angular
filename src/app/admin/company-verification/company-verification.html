@@ -1,0 +1,50 @@
+<!-- ng g c admin/company-verification -->
+<div class="admin-container">
+    <p class="header-desc">
+        Display the Articles of Association or Company Registration Certificate submitted by the company.
+    </p>
+
+    <div class="company-card" *ngFor="let company of pendingCompanies">
+        <div class="company-details">
+            <div class="company-icon">
+                <img *ngIf="company.logo_image" [src]="company.logo_image" alt="Company Logo" class="custom-logo">
+                <span *ngIf="!company.logo_image">🏢</span>
+            </div>
+            <div class="info">
+                <h3 class="company-name">{{ company.company_name }}</h3>
+                <span class="date-text">Submitted: {{ company.created_at | date:'dd/MM/yyyy HH:mm' }}</span>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn approve" (click)="onApprove(company.verification_id)">approve</button>
+            <button class="btn reject" (click)="onReject(company.verification_id)">reject</button>
+
+            <a class="btn see-info" [href]="company.dbd_file" target="_blank" rel="noopener noreferrer">
+                See Info
+            </a>
+        </div>
+    </div>
+
+    <div class="empty-state" *ngIf="pendingCompanies.length === 0">
+        <p>🎉 ไม่มีบริษัทที่รอการอนุมัติในขณะนี้</p>
+    </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showModal">
+    <div class="modal-content">
+        <h3>{{ modalAction === 'APPROVED' ? 'ยืนยันการอนุมัติ' : 'ยืนยันการปฏิเสธ' }}</h3>
+        <p>กรุณาระบุหมายเหตุหรือเหตุผล (ถ้ามี):</p>
+
+        <textarea [(ngModel)]="commentText" placeholder="พิมพ์คอมเมนต์ของคุณที่นี่..." rows="4">
+    </textarea>
+
+        <div class="modal-actions">
+            <button class="btn-cancel" (click)="closeModal()">ยกเลิก</button>
+            <button class="btn-confirm" [ngClass]="modalAction === 'APPROVED' ? 'approve-color' : 'reject-color'"
+                (click)="confirmAction()">
+                ยืนยัน{{ modalAction === 'APPROVED' ? 'อนุมัติ' : 'ปฏิเสธ' }}
+            </button>
+        </div>
+    </div>
+</div>

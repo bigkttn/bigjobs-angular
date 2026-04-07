@@ -1,0 +1,138 @@
+<div class="jd-page">
+
+    <!-- Back -->
+    <button class="jd-back-btn" (click)="goBack()">
+        <i class="fas fa-arrow-left"></i> ย้อนกลับ
+    </button>
+
+    <!-- Hero Banner -->
+    <div class="jd-hero">
+        <div class="jd-hero-overlay"></div>
+        <div class="jd-hero-content">
+            <div class="jd-logo-wrap">
+                <img [src]="postData?.logo_image || 'https://placehold.co/80?text=LOGO'" alt="Logo" class="jd-logo">
+            </div>
+            <div class="jd-hero-text">
+                <p class="jd-company-name">{{ postData?.company_name }}</p>
+                <h1 class="jd-job-title">{{ postData?.job_position }}</h1>
+                <div class="jd-badges">
+                    <span class="jd-badge type"><i class="fas fa-briefcase"></i> {{ postData?.job_type }}</span>
+                    <span class="jd-badge loc"><i class="fas fa-map-marker-alt"></i> {{ postData?.work_location
+                        }}</span>
+                    <span class="jd-badge salary"><i class="fas fa-coins"></i> {{ postData?.salary_range }}</span>
+                    <span class="jd-badge vacancy" *ngIf="postData?.vacancy">
+                        <i class="fas fa-users"></i> {{ postData?.vacancy }} อัตรา
+                    </span>
+                </div>
+            </div>
+            <button class="jd-apply-btn" [routerLink]="['/user/UserToProfileCompany', postData.company_id]">
+                <!-- <span>สมัครงาน</span> -->
+                Profile
+
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Body -->
+    <div class="jd-body">
+
+        <!-- Left: main info -->
+        <div class="jd-main">
+
+            <div class="jd-section">
+                <div class="jd-section-icon"><i class="fas fa-align-left"></i></div>
+                <div class="jd-section-body">
+                    <h2 class="jd-section-title">รายละเอียดงาน</h2>
+                    <p class="jd-text-block">{{ postData?.job_description }}</p>
+                </div>
+            </div>
+
+            <div class="jd-section">
+                <div class="jd-section-icon"><i class="fas fa-clipboard-check"></i></div>
+                <div class="jd-section-body">
+                    <h2 class="jd-section-title">คุณสมบัติที่ต้องการ</h2>
+                    <p class="jd-text-block">{{ postData?.preferred_qualifications }}</p>
+                </div>
+            </div>
+
+            <div class="jd-section">
+                <div class="jd-section-icon"><i class="fas fa-gift"></i></div>
+                <div class="jd-section-body">
+                    <h2 class="jd-section-title">สวัสดิการ</h2>
+                    <p class="jd-text-block">{{ postData?.Benefits }}</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right: sidebar -->
+        <div class="jd-sidebar">
+
+            <!-- Quick Info Card -->
+            <div class="jd-sidebar-card">
+                <h3 class="jd-sidebar-title">ข้อมูลงาน</h3>
+                <div class="jd-meta-list">
+                    <div class="jd-meta-row">
+                        <span class="jd-meta-icon"><i class="fas fa-tag"></i></span>
+                        <div>
+                            <div class="jd-meta-label">ประเภทงาน</div>
+                            <div class="jd-meta-val">{{ postData?.job_type || '-' }}</div>
+                        </div>
+                    </div>
+                    <div class="jd-meta-row">
+                        <span class="jd-meta-icon"><i class="fas fa-map-pin"></i></span>
+                        <div>
+                            <div class="jd-meta-label">สถานที่ทำงาน</div>
+                            <div class="jd-meta-val">{{ postData?.work_location || '-' }}</div>
+                        </div>
+                    </div>
+                    <div class="jd-meta-row">
+                        <span class="jd-meta-icon"><i class="fas fa-money-bill-wave"></i></span>
+                        <div>
+                            <div class="jd-meta-label">เงินเดือน</div>
+                            <div class="jd-meta-val salary-highlight">{{ postData?.salary_range || '-' }}</div>
+                        </div>
+                    </div>
+                    <div class="jd-meta-row" *ngIf="postData?.age_range">
+                        <span class="jd-meta-icon"><i class="fas fa-user"></i></span>
+                        <div>
+                            <div class="jd-meta-label">ช่วงอายุ</div>
+                            <div class="jd-meta-val">{{ postData?.age_range }}</div>
+                        </div>
+                    </div>
+                    <div class="jd-meta-row" *ngIf="postData?.application_dates">
+                        <span class="jd-meta-icon"><i class="fas fa-calendar-alt"></i></span>
+                        <div>
+                            <div class="jd-meta-label">ปิดรับสมัคร</div>
+                            <div class="jd-meta-val">{{ postData?.application_dates | date:'d MMM yyyy' }}</div>
+                        </div>
+                    </div>
+                    <div class="jd-meta-row" *ngIf="postData?.vacancy">
+                        <span class="jd-meta-icon"><i class="fas fa-users"></i></span>
+                        <div>
+                            <div class="jd-meta-label">จำนวนรับ</div>
+                            <div class="jd-meta-val">{{ postData?.vacancy }} อัตรา</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How to Apply -->
+            <div class="jd-sidebar-card">
+                <h3 class="jd-sidebar-title"><i class="fas fa-paper-plane"></i> วิธีการสมัคร</h3>
+                <p class="jd-sidebar-text">{{ postData?.how_to_apply || '-' }}</p>
+            </div>
+
+            <!-- Contact -->
+            <div class="jd-sidebar-card contact-card">
+                <h3 class="jd-sidebar-title"><i class="fas fa-phone-alt"></i> ติดต่อ</h3>
+                <p class="jd-sidebar-text">{{ postData?.contact || '-' }}</p>
+                <button class="jd-apply-btn-sm">
+                    <i class="fas fa-paper-plane"></i> สมัครงานเลย
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

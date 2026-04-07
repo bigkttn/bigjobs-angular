@@ -1,0 +1,110 @@
+<div class="post-form-container">
+    <button (click)="goBack()"
+        style="background: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.9rem; transition: 0.3s; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
+        ⬅ ย้อนกลับ
+    </button>
+    <div class="form-header">
+        <h2 class="form-title">Edit Post</h2>
+        <div class="action-buttons" style="display: flex; gap: 12px;">
+            <button class="btn-edit-quiz" (click)="goToEditQuestions()" type="button"
+                style="background: #0ea5e9; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.9rem; transition: 0.3s; display: flex; align-items: center; gap: 8px;"
+                onmouseover="this.style.background='#0284c7'" onmouseout="this.style.background='#0ea5e9'">
+                📝 แก้ไขคำถาม
+            </button>
+            <button class="btn-next" (click)="onSubmitPost()" [disabled]="isLoading">
+                {{ isLoading ? 'Saving...' : 'Save Changes' }}
+                <i class="fas fa-save" *ngIf="!isLoading"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <div *ngIf="isLoading" class="loading-state" style="text-align: center; padding: 40px;">
+        <p>Loading post data...</p>
+    </div>
+
+
+    <form class="post-form-grid" *ngIf="!isLoading">
+        <div class="form-column">
+            <div class="form-group">
+                <label>Job Position <span style="color:red;">*</span></label>
+                <input type="text" name="jobPosition" [(ngModel)]="postData.job_position" class="form-control"
+                    placeholder="e.g. Software Engineer">
+            </div>
+
+            <div class="form-group">
+                <label>Job Type</label>
+                <select name="jobType" [(ngModel)]="postData.job_type" class="form-control">
+                    <option value="" disabled>Select Job Type</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Freelance">Freelance</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Work Location</label>
+                <input type="text" name="workLocation" [(ngModel)]="postData.work_location" class="form-control"
+                    placeholder="e.g. Bangkok, Thailand">
+            </div>
+
+            <div class="form-group">
+                <label>Salary</label>
+                <input type="text" name="salary" [(ngModel)]="postData.salary_range"
+                    placeholder="e.g. 30,000 - 50,000 THB" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>Vacancy</label>
+                <input type="number" name="vacancy" [(ngModel)]="postData.vacancy" class="form-control"
+                    placeholder="Number of positions">
+            </div>
+
+            <div class="form-group">
+                <label>Age Range</label>
+                <input type="text" name="ageRange" [(ngModel)]="postData.age_range" class="form-control"
+                    placeholder="e.g. 22 - 35 years old">
+            </div>
+
+            <div class="form-group">
+                <label>Application Deadline (วัน-เวลา ปิดรับสมัคร)</label>
+                <input type="datetime-local" name="applicationDates" [(ngModel)]="postData.application_dates"
+                    class="form-control">
+            </div>
+        </div>
+
+        <div class="form-column">
+            <div class="form-group">
+                <label>Job Description <span style="color:red;">*</span></label>
+                <textarea name="jobDescription" [(ngModel)]="postData.job_description" rows="4" class="form-control"
+                    placeholder="Describe the responsibilities..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Qualifications</label>
+                <textarea name="qualifications" [(ngModel)]="postData.preferred_qualifications" rows="4"
+                    class="form-control" placeholder="Required skills and experience..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Benefits</label>
+                <textarea name="benefits" [(ngModel)]="postData.Benefits" rows="3" class="form-control"
+                    placeholder="What you offer..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>How to Apply</label>
+                <textarea name="howToApply" [(ngModel)]="postData.how_to_apply" rows="3" class="form-control"
+                    placeholder="Application steps..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Contact</label>
+                <textarea name="contact" [(ngModel)]="postData.contact" rows="3" class="form-control"
+                    placeholder="HR contact info, Email, Line ID..."></textarea>
+            </div>
+        </div>
+    </form>
+</div>
